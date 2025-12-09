@@ -1,5 +1,14 @@
 import React, { useState } from 'react';
-import { Users, UserCheck, UserX, TrendingUp, Calendar, Plus, Settings } from 'lucide-react';
+import {
+  Users,
+  UserCheck,
+  UserX,
+  TrendingUp,
+  Calendar,
+  Plus,
+  Settings,
+  LayoutGrid,
+} from 'lucide-react';
 import Header from '../common/Header';
 import StatCard from '../common/StatCard';
 import AttendanceChart from '../common/AttendanceChart';
@@ -12,28 +21,31 @@ type ActiveView = 'dashboard' | 'manage-students' | 'create-session' | 'manage-s
 const FacultyDashboard: React.FC = () => {
   const [activeView, setActiveView] = useState<ActiveView>('dashboard');
 
-  // Mock data
+  // Mock data – replace later with API
   const stats = {
     totalStudents: 85,
     presentToday: 72,
     absentToday: 13,
-    attendanceRate: 84.7
+    attendanceRate: 84.7,
   };
+
+  const today = new Date().toLocaleDateString(undefined, {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  });
 
   const renderContent = () => {
     switch (activeView) {
       case 'manage-students':
         return <ManageStudents onBack={() => setActiveView('dashboard')} />;
       case 'create-session':
-        // --- THIS IS THE FIX ---
-        // We need to add the onSessionCreated prop here for the redirect to work
         return (
-          <CreateSession 
-            onBack={() => setActiveView('dashboard')} 
+          <CreateSession
+            onBack={() => setActiveView('dashboard')}
             onSessionCreated={() => setActiveView('manage-sessions')}
           />
         );
-        // --- END OF FIX ---
       case 'manage-sessions':
         return <ManageSessions onBack={() => setActiveView('dashboard')} />;
       default:
@@ -44,11 +56,28 @@ const FacultyDashboard: React.FC = () => {
   const renderDashboard = () => (
     <div className="space-y-8">
       {/* Welcome Message */}
-      <div className="bg-gradient-to-r from-blue-600 to-teal-600 rounded-2xl p-8 text-white">
-        <h2 className="text-2xl font-bold mb-2">Welcome back!</h2>
-        <p className="text-blue-100 text-lg">
-          Here's what's happening with your attendance system today.
-        </p>
+      <div className="bg-gradient-to-r from-blue-600 via-cyan-600 to-teal-600 rounded-2xl p-6 md:p-8 text-white flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h2 className="text-2xl md:text-3xl font-bold mb-1">Welcome back, Faculty 👋</h2>
+          <p className="text-blue-100 text-sm md:text-base">
+            Get a quick overview of today&apos;s sessions and attendance.
+          </p>
+        </div>
+        <div className="flex items-center gap-4 text-sm">
+          <div className="flex flex-col items-start">
+            <span className="text-xs uppercase tracking-wide text-blue-100">
+              Today
+            </span>
+            <span className="font-semibold">{today}</span>
+          </div>
+          <div className="border-l border-white/30 h-8 hidden md:block" />
+          <div className="flex flex-col items-start">
+            <span className="text-xs uppercase tracking-wide text-blue-100">
+              Avg Attendance
+            </span>
+            <span className="font-semibold">{stats.attendanceRate}%</span>
+          </div>
+        </div>
       </div>
 
       {/* Key Metrics */}
@@ -90,14 +119,21 @@ const FacultyDashboard: React.FC = () => {
       <div className="grid lg:grid-cols-3 gap-8">
         {/* Attendance Overview */}
         <div className="lg:col-span-2">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-semibold text-gray-900">Attendance Overview</h3>
-              <div className="flex space-x-2">
-                <button className="px-3 py-1 text-sm bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors">
-                  7 Days
+              <div>
+                <h3 className="text-lg md:text-xl font-semibold text-gray-900">
+                  My Attendance Overview
+                </h3>
+                <p className="text-xs text-gray-500 mt-1">
+                  Attendance trend across your recent sessions.
+                </p>
+              </div>
+              <div className="flex space-x-2 text-xs">
+                <button className="px-3 py-1 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors">
+                  7 Sessions
                 </button>
-                <button className="px-3 py-1 text-sm text-gray-600 rounded-lg hover:bg-gray-100 transition-colors">
+                <button className="px-3 py-1 text-gray-600 rounded-lg hover:bg-gray-100 transition-colors">
                   30 Days
                 </button>
               </div>
@@ -106,10 +142,10 @@ const FacultyDashboard: React.FC = () => {
           </div>
         </div>
 
-        {/* Quick Actions */}
+        {/* Quick Actions + Recent Activity */}
         <div className="space-y-6">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-            <h3 className="text-xl font-semibold text-gray-900 mb-4">Quick Actions</h3>
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
             <div className="space-y-3">
               <button
                 onClick={() => setActiveView('create-session')}
@@ -135,23 +171,38 @@ const FacultyDashboard: React.FC = () => {
             </div>
           </div>
 
-          {/* Recent Activity */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-            <h3 className="text-xl font-semibold text-gray-900 mb-4">Recent Activity</h3>
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold text-gray-900">Recent Activity</h3>
+              <span className="text-xs text-gray-500 flex items-center gap-1">
+                <Calendar className="w-3 h-3" />
+                Today
+              </span>
+            </div>
             <div className="space-y-3">
               {[
                 { action: 'Session created for CSE-A', time: '2 mins ago', type: 'success' },
-                { action: 'Attendance marked', time: '15 mins ago', type: 'info' },
-                { action: 'Student enrolled', time: '1 hour ago', type: 'success' },
-                { action: 'Low attendance alert', time: '2 hours ago', type: 'warning' }
+                { action: 'Attendance marked for AI & ML', time: '15 mins ago', type: 'info' },
+                { action: 'Student enrolled to your course', time: '1 hour ago', type: 'success' },
+                { action: 'Low attendance alert sent', time: '2 hours ago', type: 'warning' },
               ].map((activity, index) => (
-                <div key={index} className="flex items-center space-x-3 p-3 hover:bg-gray-50 rounded-lg transition-colors">
-                  <div className={`w-2 h-2 rounded-full ${
-                    activity.type === 'success' ? 'bg-green-500' :
-                    activity.type === 'warning' ? 'bg-yellow-500' : 'bg-blue-500'
-                  }`}></div>
+                <div
+                  key={index}
+                  className="flex items-start space-x-3 p-3 hover:bg-gray-50 rounded-lg transition-colors"
+                >
+                  <div
+                    className={`mt-1 w-2 h-2 rounded-full ${
+                      activity.type === 'success'
+                        ? 'bg-green-500'
+                        : activity.type === 'warning'
+                        ? 'bg-yellow-500'
+                        : 'bg-blue-500'
+                    }`}
+                  />
                   <div className="flex-1">
-                    <p className="text-sm font-medium text-gray-900">{activity.action}</p>
+                    <p className="text-sm font-medium text-gray-900">
+                      {activity.action}
+                    </p>
                     <p className="text-xs text-gray-500">{activity.time}</p>
                   </div>
                 </div>
@@ -163,10 +214,41 @@ const FacultyDashboard: React.FC = () => {
     </div>
   );
 
+  const navItems: { id: ActiveView; label: string; icon: React.ElementType }[] = [
+    { id: 'dashboard', label: 'Overview', icon: LayoutGrid },
+    { id: 'create-session', label: 'Create Session', icon: Plus },
+    { id: 'manage-sessions', label: 'My Sessions', icon: Settings },
+    { id: 'manage-students', label: 'Students', icon: Users },
+  ];
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
       <Header />
-      <div className="max-w-7xl mx-auto px-6 py-8">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8">
+        {/* View navigation pills */}
+        <div className="mb-6 overflow-x-auto">
+          <div className="inline-flex items-center gap-2 bg-white rounded-full shadow-sm px-2 py-1">
+            {navItems.map(item => {
+              const Icon = item.icon;
+              const active = activeView === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => setActiveView(item.id)}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs md:text-sm transition-colors whitespace-nowrap ${
+                    active
+                      ? 'bg-blue-600 text-white'
+                      : 'text-gray-700 hover:bg-gray-100'
+                  }`}
+                >
+                  <Icon className="w-4 h-4" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         {renderContent()}
       </div>
     </div>

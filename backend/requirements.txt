@@ -7,3 +7,8 @@ facenet-pytorch
 scikit-learn
 psycopg2-binary
 Pillow
+python-dotenv
+pyttsx3
+bcrypt
+ultralytics
+opencv-python
