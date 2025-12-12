@@ -1,3 +1,5 @@
+// frontend/src/components/faculty/FacultyDashboard.tsx
+
 import React, { useState } from 'react';
 import {
   Users,
@@ -8,6 +10,9 @@ import {
   Plus,
   Settings,
   LayoutGrid,
+  Bell,
+  BookOpen,
+  Clock,
 } from 'lucide-react';
 import Header from '../common/Header';
 import StatCard from '../common/StatCard';
@@ -117,34 +122,9 @@ const FacultyDashboard: React.FC = () => {
       </div>
 
       <div className="grid lg:grid-cols-3 gap-8">
-        {/* Attendance Overview */}
-        <div className="lg:col-span-2">
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-            <div className="flex items-center justify-between mb-6">
-              <div>
-                <h3 className="text-lg md:text-xl font-semibold text-gray-900">
-                  My Attendance Overview
-                </h3>
-                <p className="text-xs text-gray-500 mt-1">
-                  Attendance trend across your recent sessions.
-                </p>
-              </div>
-              <div className="flex space-x-2 text-xs">
-                <button className="px-3 py-1 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors">
-                  7 Sessions
-                </button>
-                <button className="px-3 py-1 text-gray-600 rounded-lg hover:bg-gray-100 transition-colors">
-                  30 Days
-                </button>
-              </div>
-            </div>
-            <AttendanceChart />
-          </div>
-        </div>
-
-        {/* Quick Actions + Recent Activity */}
-        <div className="space-y-6">
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        {/* Quick Actions Card (Replaces Overview) */}
+        <div>
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 h-full">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
             <div className="space-y-3">
               <button
@@ -169,9 +149,69 @@ const FacultyDashboard: React.FC = () => {
                 <span>Manage Students</span>
               </button>
             </div>
+
+            {/* Upcoming Sessions */}
+            <div className="mt-8 pt-6 border-t border-gray-100">
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">Upcoming Sessions</h3>
+              <div className="space-y-3">
+                {[
+                  { course: 'AI & ML', time: '10:00 AM', room: 'Lab 302' },
+                  { course: 'Data Structures', time: '02:00 PM', room: 'Room 405' },
+                  { course: 'Web Development', time: '04:00 PM', room: 'Lab 301' },
+                ].map((session, index) => (
+                  <div
+                    key={index}
+                    className="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg transition-colors"
+                  >
+                    <div>
+                      <p className="text-sm font-medium text-gray-900">{session.course}</p>
+                      <div className="flex items-center gap-3 mt-1">
+                        <span className="text-xs text-gray-500 flex items-center gap-1">
+                          <Clock className="w-3 h-3" />
+                          {session.time}
+                        </span>
+                        <span className="text-xs text-gray-500 flex items-center gap-1">
+                          <BookOpen className="w-3 h-3" />
+                          {session.room}
+                        </span>
+                      </div>
+                    </div>
+                    <button className="text-xs px-3 py-1 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors">
+                      Mark
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Attendance Overview */}
+        <div className="lg:col-span-2">
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h3 className="text-lg md:text-xl font-semibold text-gray-900">
+                  My Attendance Overview
+                </h3>
+                <p className="text-xs text-gray-500 mt-1">
+                  Attendance trend across your recent sessions.
+                </p>
+              </div>
+              <div className="flex space-x-2 text-xs">
+                <button className="px-3 py-1 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors">
+                  7 Sessions
+                </button>
+                <button className="px-3 py-1 text-gray-600 rounded-lg hover:bg-gray-100 transition-colors">
+                  30 Days
+                </button>
+              </div>
+            </div>
+            <AttendanceChart />
           </div>
 
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+          {/* Recent Activity */}
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mt-6">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-semibold text-gray-900">Recent Activity</h3>
               <span className="text-xs text-gray-500 flex items-center gap-1">
@@ -224,32 +264,58 @@ const FacultyDashboard: React.FC = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
       <Header />
-      <div className="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8">
-        {/* View navigation pills */}
-        <div className="mb-6 overflow-x-auto">
-          <div className="inline-flex items-center gap-2 bg-white rounded-full shadow-sm px-2 py-1">
-            {navItems.map(item => {
-              const Icon = item.icon;
-              const active = activeView === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => setActiveView(item.id)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs md:text-sm transition-colors whitespace-nowrap ${
-                    active
-                      ? 'bg-blue-600 text-white'
-                      : 'text-gray-700 hover:bg-gray-100'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
+      <div className="flex">
+        {/* Vertical Sidebar Navigation */}
+        <div className="w-64 border-r border-gray-200 bg-white">
+          <div className="p-6">
+            <h2 className="text-lg font-semibold text-gray-900 mb-6">Faculty Dashboard</h2>
+            <div className="space-y-2">
+              {navItems.map(item => {
+                const Icon = item.icon;
+                const active = activeView === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => setActiveView(item.id)}
+                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm transition-colors ${
+                      active
+                        ? 'bg-blue-600 text-white'
+                        : 'text-gray-700 hover:bg-gray-100'
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Notifications */}
+            <div className="mt-8 pt-6 border-t border-gray-100">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-sm font-semibold text-gray-700">Notifications</h3>
+                <Bell className="w-4 h-4 text-gray-500" />
+              </div>
+              <div className="space-y-2">
+                <div className="p-2 bg-red-50 rounded-lg">
+                  <p className="text-xs text-red-700 font-medium">3 pending sessions</p>
+                  <p className="text-xs text-red-600">Need attendance marking</p>
+                </div>
+                <div className="p-2 bg-yellow-50 rounded-lg">
+                  <p className="text-xs text-yellow-700 font-medium">Low attendance</p>
+                  <p className="text-xs text-yellow-600">2 students below 75%</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        {renderContent()}
+        {/* Main Content */}
+        <div className="flex-1">
+          <div className="max-w-7xl mx-auto px-6 py-8">
+            {renderContent()}
+          </div>
+        </div>
       </div>
     </div>
   );

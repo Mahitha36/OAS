@@ -1,7 +1,7 @@
 // frontend/src/HomePage.tsx
 
 import React, { useState } from 'react';
-import { GraduationCap, Users, UserCheck, BookOpen, LogIn } from 'lucide-react';
+import { GraduationCap, LogIn, Shield, BarChart3, Bell, FileText } from 'lucide-react';
 import LoginModal from './auth/LoginModal';
 import SignupModal from './auth/SignupModal';
 
@@ -27,247 +27,193 @@ const HomePage: React.FC = () => {
     setSelectedRole(null);
   };
 
-  const roleCards = [
+  const features = [
     {
-      role: 'admin' as const,
-      title: 'Administrator',
-      description: 'Manage the entire attendance system, faculty, and students.',
-      icon: UserCheck,
-      gradient: 'from-purple-500 to-pink-500',
-      features: ['Manage Faculty & Students', 'View All Departments', 'System Analytics', 'Export Reports'],
+      title: 'Face Recognition',
+      subtitle: 'AI-powered authentication',
+      description: 'Advanced face detection with anti-spoofing protection for secure attendance.',
+      icon: Shield,
+      color: 'bg-blue-100',
+      iconColor: 'text-blue-600',
+      borderColor: 'border-blue-200'
     },
     {
-      role: 'faculty' as const,
-      title: 'Faculty',
-      description: 'Create sessions, manage attendance, and track student progress.',
-      icon: Users,
-      gradient: 'from-blue-500 to-teal-500',
-      features: ['Create Sessions', 'Mark Attendance', 'Face Recognition', 'Student Analytics'],
+      title: 'Real-time Analytics',
+      subtitle: 'Live tracking & insights',
+      description: 'Comprehensive attendance insights with real-time reporting and monitoring.',
+      icon: BarChart3,
+      color: 'bg-green-100',
+      iconColor: 'text-green-600',
+      borderColor: 'border-green-200'
     },
     {
-      role: 'student' as const,
-      title: 'Student',
-      description: 'View your attendance, track progress, and download reports.',
-      icon: BookOpen,
-      gradient: 'from-green-500 to-blue-500',
-      features: ['View Attendance', 'Subject-wise Reports', 'Attendance History', 'Progress Tracking'],
+      title: 'Automated Alerts',
+      subtitle: 'Threshold notifications',
+      description: 'Automatic notifications for attendance compliance and threshold monitoring.',
+      icon: Bell,
+      color: 'bg-amber-100',
+      iconColor: 'text-amber-600',
+      borderColor: 'border-amber-200'
     },
+    {
+      title: 'Exportable Reports',
+      subtitle: 'Professional documentation',
+      description: 'Generate professional PDF and Excel reports for audit and compliance purposes.',
+      icon: FileText,
+      color: 'bg-purple-100',
+      iconColor: 'text-purple-600',
+      borderColor: 'border-purple-200'
+    }
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
-      {/* Top Nav */}
-      <header className="w-full border-b border-white/10 bg-gradient-to-r from-indigo-950 via-purple-950 to-slate-950 text-white">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div className="h-screen flex bg-gray-50 overflow-hidden">
+      {/* Left Sidebar - Login Buttons */}
+      <div className="w-64 border-r border-gray-200 bg-white flex flex-col">
+        <div className="p-6 border-b border-gray-100">
           <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-xl bg-white/10 flex items-center justify-center">
-              <GraduationCap className="h-5 w-5" />
+            <div className="h-10 w-10 rounded-lg bg-blue-600 flex items-center justify-center">
+              <GraduationCap className="h-5 w-5 text-white" />
             </div>
             <div>
-              <div className="text-lg font-semibold tracking-tight">Smart Attendance System</div>
-              <p className="text-xs text-slate-200">
-                AI-based attendance & behavior analytics for modern classrooms
-              </p>
+              <div className="text-lg font-semibold tracking-tight text-gray-900">Smart Attendance</div>
+              <p className="text-xs text-gray-500">AI Attendance System</p>
             </div>
           </div>
-          <div className="hidden sm:flex items-center gap-3 text-xs">
+        </div>
+
+        <div className="p-6 flex-1">
+          <h3 className="text-sm font-semibold text-gray-700 mb-4 uppercase tracking-wider">Quick Access</h3>
+          <div className="space-y-3">
             <button
-              onClick={() => handleRoleSelect('student', 'login')}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition"
+              onClick={() => handleRoleSelect('admin', 'login')}
+              className="w-full flex items-center gap-2 px-4 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm transition-colors"
             >
               <LogIn className="w-4 h-4" />
-              <span>Student Login</span>
+              <span>Administrator Login</span>
             </button>
+            
             <button
               onClick={() => handleRoleSelect('faculty', 'login')}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-white/30 hover:bg-white/10 transition"
+              className="w-full flex items-center gap-2 px-4 py-3 rounded-lg border border-blue-600 text-blue-600 hover:bg-blue-50 font-medium text-sm transition-colors"
             >
               <LogIn className="w-4 h-4" />
               <span>Faculty Login</span>
             </button>
+            
             <button
-              onClick={() => handleRoleSelect('admin', 'login')}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-purple-300 bg-purple-500/80 hover:bg-purple-400 transition"
+              onClick={() => handleRoleSelect('student', 'login')}
+              className="w-full flex items-center gap-2 px-4 py-3 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium text-sm transition-colors"
             >
               <LogIn className="w-4 h-4" />
-              <span>Admin Login</span>
+              <span>Student Login</span>
+            </button>
+          </div>
+
+          <div className="mt-8 pt-6 border-t border-gray-100">
+            <h3 className="text-sm font-semibold text-gray-700 mb-4 uppercase tracking-wider">Get Started</h3>
+            <button
+              onClick={() => handleRoleSelect('student', 'signup')}
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-gray-300 hover:border-blue-500 text-gray-700 hover:text-blue-600 font-medium text-sm transition-colors"
+            >
+              <span>Student Registration</span>
             </button>
           </div>
         </div>
-      </header>
+      </div>
 
-      <main className="flex-1 flex flex-col">
-        {/* Hero Section */}
-        <section className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900" />
-          <div className="absolute inset-0 bg-black opacity-50" />
-          <div className="relative max-w-6xl mx-auto px-6 py-20 md:py-24">
-            <div className="flex flex-col lg:flex-row items-center gap-10">
-              {/* Left: text */}
-              <div className="flex-1 text-white text-center lg:text-left">
-                <div className="flex justify-center lg:justify-start mb-6">
-                  <GraduationCap className="h-20 w-20 md:h-24 md:w-24 text-white" />
-                </div>
-                <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-4 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">
+      {/* Main Content - Single Screen */}
+      <div className="flex-1 flex flex-col overflow-hidden">
+        {/* Blue Box - Only Header */}
+        <div className="bg-gradient-to-r from-blue-700 via-blue-800 to-blue-900 p-6">
+          <div className="max-w-6xl mx-auto">
+            {/* Header within Blue Box */}
+            <div className="flex items-center gap-4">
+              <GraduationCap className="h-12 w-12 text-white" />
+              <div>
+                <h1 className="text-2xl md:text-3xl font-bold text-white">
                   Smart Attendance System
                 </h1>
-                <p className="text-base md:text-lg mb-8 max-w-xl mx-auto lg:mx-0 opacity-90">
-                  Revolutionary face recognition technology for seamless attendance management –
-                  secure, efficient, and user-friendly for administrators, faculty, and students.
+                <p className="text-blue-100 mt-1 text-sm">
+                  Advanced face recognition for modern attendance management
                 </p>
-                <div className="flex flex-wrap justify-center lg:justify-start gap-3 text-xs md:text-sm">
-                  <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2">
-                    <div className="w-2 h-2 bg-green-400 rounded-full" />
-                    <span>Face Recognition & Liveness</span>
-                  </div>
-                  <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2">
-                    <div className="w-2 h-2 bg-blue-400 rounded-full" />
-                    <span>Real-time Tracking</span>
-                  </div>
-                  <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2">
-                    <div className="w-2 h-2 bg-purple-400 rounded-full" />
-                    <span>Analytics Dashboard</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right: quick role buttons on small screens */}
-              <div className="flex-1 w-full lg:max-w-sm lg:self-stretch">
-                <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 text-white">
-                  <h2 className="text-lg font-semibold mb-3">Quick Access</h2>
-                  <p className="text-sm text-slate-200 mb-5">
-                    Choose your role to jump directly into the appropriate dashboard.
-                  </p>
-                  <div className="space-y-3">
-                    <button
-                      onClick={() => handleRoleSelect('admin', 'login')}
-                      className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-purple-500/90 hover:bg-purple-400 transition text-sm"
-                    >
-                      <span>Administrator</span>
-                      <LogIn className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={() => handleRoleSelect('faculty', 'login')}
-                      className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-blue-500/90 hover:bg-blue-400 transition text-sm"
-                    >
-                      <span>Faculty</span>
-                      <LogIn className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={() => handleRoleSelect('student', 'login')}
-                      className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-emerald-500/90 hover:bg-emerald-400 transition text-sm"
-                    >
-                      <span>Student</span>
-                      <LogIn className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={() => handleRoleSelect('student', 'signup')}
-                      className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl border border-white/40 bg-white/5 hover:bg-white/10 transition text-sm"
-                    >
-                      <span>Student Sign Up</span>
-                    </button>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
-          <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-slate-50 to-transparent" />
-        </section>
+        </div>
 
-        {/* Role Selection */}
-        <section className="max-w-6xl mx-auto px-6 py-16 md:py-20">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-              Choose Your Role
-            </h2>
-            <p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
-              Select your role to access the dashboard and features tailored to your needs.
+        {/* Main Content Area */}
+        <div className="flex-1 flex flex-col gap-6 p-6">
+          {/* Welcome Card */}
+          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <h2 className="text-xl font-semibold text-gray-900 mb-4">Welcome</h2>
+            <p className="text-gray-600 mb-6">
+              Our AI-powered attendance system provides secure, efficient, and scalable 
+              solutions for educational institutions. Using advanced face recognition 
+              technology, we ensure accurate attendance tracking in real-time.
             </p>
+            <div className="grid grid-cols-3 gap-4">
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                <span className="text-gray-700 text-sm">Secure authentication with face recognition</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                <span className="text-gray-700 text-sm">Real-time attendance tracking</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                <span className="text-gray-700 text-sm">Comprehensive analytics dashboard</span>
+              </div>
+            </div>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {roleCards.map(card => {
-              const IconComponent = card.icon;
-              return (
-                <div key={card.role} className="group">
-                  <div className="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 p-7 h-full flex flex-col">
-                    <div
-                      className={`w-14 h-14 rounded-2xl bg-gradient-to-r ${card.gradient} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300`}
-                    >
-                      <IconComponent className="h-7 w-7 text-white" />
+          {/* Single Card with 4 Feature Boxes */}
+          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <div className="grid grid-cols-4 gap-4">
+              {features.map((feature, index) => {
+                const IconComponent = feature.icon;
+                return (
+                  <div 
+                    key={index} 
+                    className={`p-4 rounded-lg border ${feature.borderColor} hover:shadow-md transition-shadow`}
+                  >
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className={`h-10 w-10 rounded-lg ${feature.color} flex items-center justify-center`}>
+                        <IconComponent className={`h-5 w-5 ${feature.iconColor}`} />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-gray-900">{feature.title}</h3>
+                        <p className="text-xs text-gray-500">{feature.subtitle}</p>
+                      </div>
                     </div>
-
-                    <h3 className="text-xl font-bold text-gray-900 mb-2">{card.title}</h3>
-                    <p className="text-gray-600 mb-5 text-sm">{card.description}</p>
-
-                    <div className="space-y-1.5 mb-6 text-sm flex-1">
-                      {card.features.map((feature, index) => (
-                        <div key={index} className="flex items-center gap-2 text-gray-700">
-                          <div className="w-1.5 h-1.5 bg-green-500 rounded-full" />
-                          <span>{feature}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="space-y-2 mt-auto">
-                      <button
-                        onClick={() => handleRoleSelect(card.role, 'login')}
-                        className={`w-full bg-gradient-to-r ${card.gradient} hover:opacity-90 text-white font-semibold py-2.5 px-6 rounded-xl transition-all duration-200 transform hover:scale-[1.02] text-sm`}
-                      >
-                        Login as {card.title}
-                      </button>
-
-                      {/* Only students can sign up directly */}
-                      {card.role === 'student' && (
-                        <button
-                          onClick={() => handleRoleSelect(card.role, 'signup')}
-                          className="w-full border-2 border-gray-200 hover:border-gray-300 text-gray-700 font-semibold py-2.5 px-6 rounded-xl transition-all duration-200 hover:bg-gray-50 text-sm"
-                        >
-                          Sign Up
-                        </button>
-                      )}
-                    </div>
+                    <p className="text-sm text-gray-600">
+                      {feature.description}
+                    </p>
                   </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Features Section */}
-        <section className="bg-white py-16 md:py-20 border-t border-slate-100">
-          <div className="max-w-6xl mx-auto px-6">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-                Why Choose Our System?
-              </h2>
-              <p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
-                Advanced features designed for modern educational institutions.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {[
-                { title: 'Face Recognition', desc: 'Advanced AI-powered face detection and matching.', icon: '🎯' },
-                { title: 'Real-time Analytics', desc: 'Live attendance tracking and rich insights.', icon: '📊' },
-                { title: '75% Threshold Alerts', desc: 'Automatic alerts for low attendance.', icon: '⚠️' },
-                { title: 'Exportable Reports', desc: 'Generate PDF and Excel attendance reports.', icon: '📄' },
-              ].map((feature, index) => (
-                <div
-                  key={index}
-                  className="text-center p-6 rounded-xl hover:bg-gray-50 transition-colors duration-200 border border-slate-100"
-                >
-                  <div className="text-3xl mb-3">{feature.icon}</div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-1">{feature.title}</h3>
-                  <p className="text-gray-600 text-sm">{feature.desc}</p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
-        </section>
-      </main>
+        </div>
 
-      {/* Modals (use your existing API: role + onClose) */}
+        {/* Footer - Fixed at bottom */}
+        <div className="bg-gray-900 text-white py-4 px-6">
+          <div className="max-w-6xl mx-auto flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="h-6 w-6 rounded bg-blue-600 flex items-center justify-center">
+                <GraduationCap className="h-3 w-3" />
+              </div>
+              <span className="text-sm font-medium">Smart Attendance System</span>
+            </div>
+            <div className="text-xs text-gray-400">
+              © {new Date().getFullYear()} All rights reserved
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Modals */}
       {showLogin && selectedRole && (
         <LoginModal
           role={selectedRole}

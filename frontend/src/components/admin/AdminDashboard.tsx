@@ -1,3 +1,5 @@
+// frontend/src/components/admin/AdminDashboard.tsx
+
 import React, { useState } from 'react';
 import {
   Users,
@@ -9,6 +11,11 @@ import {
   Calendar,
   FileText,
   LayoutGrid,
+  Bell,
+  BarChart3,
+  Download,
+  Layers,
+  UserPlus,
 } from 'lucide-react';
 import Header from '../common/Header';
 import StatCard from '../common/StatCard';
@@ -99,7 +106,7 @@ const AdminDashboard: React.FC = () => {
         <StatCard
           title="Departments"
           value={stats.departments}
-          icon={Building2}
+          icon={Layers}
           gradient="from-purple-500 to-purple-600"
           onClick={() => setActiveView('departments')}
         />
@@ -138,6 +145,61 @@ const AdminDashboard: React.FC = () => {
       </div>
 
       <div className="grid lg:grid-cols-3 gap-8">
+        {/* Quick Actions Card (Replaces where Overview was) */}
+        <div>
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 h-full">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
+            <div className="space-y-3">
+              <button
+                onClick={() => setActiveView('enroll-student')}
+                className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-medium py-3 px-4 rounded-lg transition-all"
+              >
+                <UserPlus className="h-5 w-5" />
+                <span>Enroll Student (Face)</span>
+              </button>
+              <button
+                onClick={() => setActiveView('manage-students')}
+                className="w-full flex items-center justify-center space-x-2 border-2 border-gray-300 hover:border-gray-400 text-gray-700 font-medium py-3 px-4 rounded-lg transition-all"
+              >
+                <Users className="h-5 w-5" />
+                <span>Manage Students</span>
+              </button>
+              <button
+                onClick={() => setActiveView('manage-faculty')}
+                className="w-full flex items-center justify-center space-x-2 border-2 border-gray-300 hover:border-gray-400 text-gray-700 font-medium py-3 px-4 rounded-lg transition-all"
+              >
+                <Building2 className="h-5 w-5" />
+                <span>Manage Faculty</span>
+              </button>
+            </div>
+
+            {/* Reports & Analytics */}
+            <div className="mt-8 pt-6 border-t border-gray-100">
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">Reports & Analytics</h3>
+              <div className="space-y-3">
+                <button className="w-full flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                  <div className="flex items-center gap-3">
+                    <div className="h-8 w-8 rounded-lg bg-blue-100 flex items-center justify-center">
+                      <BarChart3 className="h-4 w-4 text-blue-600" />
+                    </div>
+                    <span className="text-sm font-medium text-gray-900">Monthly Report</span>
+                  </div>
+                  <Download className="h-4 w-4 text-gray-500" />
+                </button>
+                <button className="w-full flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                  <div className="flex items-center gap-3">
+                    <div className="h-8 w-8 rounded-lg bg-green-100 flex items-center justify-center">
+                      <FileText className="h-4 w-4 text-green-600" />
+                    </div>
+                    <span className="text-sm font-medium text-gray-900">Attendance Logs</span>
+                  </div>
+                  <Download className="h-4 w-4 text-gray-500" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Attendance Overview */}
         <div className="lg:col-span-2">
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
@@ -161,41 +223,9 @@ const AdminDashboard: React.FC = () => {
             </div>
             <AttendanceChart />
           </div>
-        </div>
-
-        {/* Quick Actions + Activity */}
-        <div className="space-y-6">
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">
-              Quick Actions
-            </h3>
-            <div className="space-y-3">
-              <button
-                onClick={() => setActiveView('enroll-student')}
-                className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-medium py-3 px-4 rounded-lg transition-all"
-              >
-                <UserCheck className="h-5 w-5" />
-                <span>Enroll Student (Face)</span>
-              </button>
-              <button
-                onClick={() => setActiveView('manage-students')}
-                className="w-full flex items-center justify-center space-x-2 border-2 border-gray-300 hover:border-gray-400 text-gray-700 font-medium py-3 px-4 rounded-lg transition-all"
-              >
-                <Users className="h-5 w-5" />
-                <span>Manage Students</span>
-              </button>
-              <button
-                onClick={() => setActiveView('manage-faculty')}
-                className="w-full flex items-center justify-center space-x-2 border-2 border-gray-300 hover:border-gray-400 text-gray-700 font-medium py-3 px-4 rounded-lg transition-all"
-              >
-                <Building2 className="h-5 w-5" />
-                <span>Manage Faculty</span>
-              </button>
-            </div>
-          </div>
 
           {/* Recent Activity */}
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mt-6">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-semibold text-gray-900">
                 Recent Activity
@@ -263,39 +293,69 @@ const AdminDashboard: React.FC = () => {
     { id: 'dashboard', label: 'Overview', icon: LayoutGrid },
     { id: 'manage-students', label: 'Students', icon: Users },
     { id: 'manage-faculty', label: 'Faculty', icon: Building2 },
-    { id: 'departments', label: 'Departments', icon: Building2 },
-    { id: 'enroll-student', label: 'Enroll', icon: UserCheck },
+    { id: 'departments', label: 'Departments', icon: Layers },
+    { id: 'enroll-student', label: 'Enroll', icon: UserPlus },
   ];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
       <Header />
-      <div className="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8">
-        {/* Top pills nav for different admin views */}
-        <div className="mb-6 overflow-x-auto">
-          <div className="inline-flex items-center gap-2 bg-white rounded-full shadow-sm px-2 py-1">
-            {navItems.map(item => {
-              const Icon = item.icon;
-              const active = activeView === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => setActiveView(item.id)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs md:text-sm transition-colors whitespace-nowrap ${
-                    active
-                      ? 'bg-blue-600 text-white'
-                      : 'text-gray-700 hover:bg-gray-100'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
+      <div className="flex">
+        {/* Vertical Sidebar Navigation */}
+        <div className="w-64 border-r border-gray-200 bg-white">
+          <div className="p-6">
+            <h2 className="text-lg font-semibold text-gray-900 mb-6">Admin Dashboard</h2>
+            <div className="space-y-2">
+              {navItems.map(item => {
+                const Icon = item.icon;
+                const active = activeView === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => setActiveView(item.id)}
+                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm transition-colors ${
+                      active
+                        ? 'bg-blue-600 text-white'
+                        : 'text-gray-700 hover:bg-gray-100'
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* System Status */}
+            <div className="mt-8 pt-6 border-t border-gray-100">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-sm font-semibold text-gray-700">System Status</h3>
+                <Bell className="w-4 h-4 text-gray-500" />
+              </div>
+              <div className="space-y-2">
+                <div className="p-2 bg-green-50 rounded-lg">
+                  <p className="text-xs text-green-700 font-medium">System Active</p>
+                  <p className="text-xs text-green-600">All services running</p>
+                </div>
+                <div className="p-2 bg-blue-50 rounded-lg">
+                  <p className="text-xs text-blue-700 font-medium">Storage</p>
+                  <p className="text-xs text-blue-600">85% of 500GB used</p>
+                </div>
+                <div className="p-2 bg-purple-50 rounded-lg">
+                  <p className="text-xs text-purple-700 font-medium">Database</p>
+                  <p className="text-xs text-purple-600">Connected</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        {renderContent()}
+        {/* Main Content */}
+        <div className="flex-1">
+          <div className="max-w-7xl mx-auto px-6 py-8">
+            {renderContent()}
+          </div>
+        </div>
       </div>
     </div>
   );
